@@ -1,0 +1,103 @@
+% !TEX root = ../main.tex
+\hypertarget{hyperparameter-tuning}{%
+\chapter{Hyperparameter tuning}\label{AppendixC}\label{hyperparameter-tuning}}
+
+All candidates were trained on the 15,000 training clients and compared by validation AUC (6,000 clients); the test set played no part. Selected values are in bold.
+
+\emph{Table C1. Logistic regression, ordinal repayment status (selected: C = 0.001).}
+
+\begingroup\small
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lll@{}}
+\toprule\noalign{}
+\emph{C} & Training AUC & Validation AUC \\
+\midrule\noalign{}
+0.0001 & 0.7477 & 0.7496 \\
+0.0003 & 0.7507 & 0.7522 \\
+\textbf{0.001} & 0.7522 & \textbf{0.7539} \\
+0.003 & 0.7522 & 0.7538 \\
+0.01 & 0.7520 & 0.7530 \\
+0.1 & 0.7518 & 0.7523 \\
+1 & 0.7518 & 0.7522 \\
+10 & 0.7518 & 0.7522 \\
+100 & 0.7518 & 0.7522 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{adjustbox}\end{center}
+
+\endgroup
+
+\emph{Table C2. Logistic regression, categorical repayment status (selected: C = 0.1).}
+
+\begingroup\small
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lll@{}}
+\toprule\noalign{}
+\emph{C} & Training AUC & Validation AUC \\
+\midrule\noalign{}
+0.0001 & 0.7335 & 0.7283 \\
+0.0003 & 0.7478 & 0.7422 \\
+0.001 & 0.7610 & 0.7539 \\
+0.003 & 0.7721 & 0.7640 \\
+0.01 & 0.7795 & 0.7715 \\
+\textbf{0.1} & 0.7827 & \textbf{0.7749} \\
+1 & 0.7820 & 0.7740 \\
+10 & 0.7819 & 0.7737 \\
+100 & 0.7819 & 0.7737 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{adjustbox}\end{center}
+
+\endgroup
+
+\emph{Table C3. Random forest, 300 trees, √25 = 5 inputs per split (selected: maximum depth 14, minimum leaf size 50).}
+
+\begingroup\small
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llll@{}}
+\toprule\noalign{}
+Maximum depth & Minimum leaf size & Training AUC & Validation AUC \\
+\midrule\noalign{}
+6 & 1 & 0.7994 & 0.7735 \\
+6 & 10 & 0.7973 & 0.7735 \\
+6 & 50 & 0.7932 & 0.7730 \\
+6 & 100 & 0.7905 & 0.7740 \\
+10 & 1 & 0.8767 & 0.7777 \\
+10 & 10 & 0.8528 & 0.7779 \\
+10 & 50 & 0.8196 & 0.7801 \\
+10 & 100 & 0.8079 & 0.7801 \\
+14 & 1 & 0.9652 & 0.7760 \\
+14 & 10 & 0.9004 & 0.7804 \\
+14 & 50 & 0.8354 & \textbf{0.7822} \\
+14 & 100 & 0.8134 & 0.7809 \\
+unlimited & 1 & 1.0000 & 0.7642 \\
+unlimited & 10 & 0.9308 & 0.7788 \\
+unlimited & 50 & 0.8394 & 0.7815 \\
+unlimited & 100 & 0.8139 & 0.7809 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{adjustbox}\end{center}
+
+\endgroup
+
+\emph{Table C4. Neural network, 25-32-16-1, early stopping on the exact validation AUC with patience 15 (selected: dropout 0.3).}
+
+\begingroup\small
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llll@{}}
+\toprule\noalign{}
+Dropout rate & Best epoch & Epochs run & Validation AUC \\
+\midrule\noalign{}
+0 & 21 & 36 & 0.7683 \\
+0.1 & 55 & 70 & 0.7760 \\
+0.3 & 66 & 81 & \textbf{0.7765} \\
+0.5 & 75 & 90 & 0.7761 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{adjustbox}\end{center}
+
+\endgroup

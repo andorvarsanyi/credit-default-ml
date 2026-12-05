@@ -1,0 +1,132 @@
+% !TEX root = ../main.tex
+\hypertarget{additional-figures}{%
+\chapter{Additional figures}\label{AppendixF}\label{additional-figures}}
+
+All figures are produced by the notebook (section numbers in brackets) and saved in \texttt{figures/}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F01_skewness_histograms.png}
+\caption*{\textit{Figure F1. Credit limit and September bill and payment before (top) and
+after (bottom) the signed log transformation, all 30,000 clients
+(notebook 5.4). The top row is cut at the 99th percentile; the spike at
+zero in the bottom right panel is the 17.5\% of clients who paid nothing
+in September.}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F02_skewness_before_after.png}
+\caption*{\textit{Figure F2. Skewness of the 13 monetary variables before and after the
+transformation (5.4). The skewness of the six payment variables falls
+from between 10.6 and 30.5 to between −0.9 and −1.3, and that of the six
+bill variables from between 2.7 and 3.1 to between −1.6 and −2.1. The
+negative values after the transformation come from the clients with zero
+(or, for bills, negative) amounts, who form a long left tail.}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F03_default_rate_by_status_each_month.png}
+\caption*{\textit{Figure F3. Default rate by repayment status in each month, training set
+(5.5). The flat-then-jump pattern appears in every month and is steepest
+in September; code 1 is almost never recorded before September.}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F04_six_month_histories.png}
+\caption*{\textit{Figure F4. Six-month histories of the training clients who did and did
+not default in October: share at least one month late, median bill and
+median payment (5.6). Part of the September jump in the left panel
+reflects that one-month delays are almost only recorded in September.}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F05_demographics_limit_age.png}
+\caption*{\textit{Figure F5. Default rate by gender, education, marital status and age
+group, and the distributions of credit limit and age by outcome,
+training set (5.7); dashed line: average default rate.}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F06_tuning_overview.png}
+\caption*{\textit{Figure F6. Tuning on the validation set (10.1): the logistic regressions
+against C (circle: selected value), the forest grid (validation AUC with
+training AUC in brackets; frame: selected cell) and the network's
+dropout rates.}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F07_threshold_selection.png}
+\caption*{\textit{Figure F7. Validation F1 against the threshold τ (11); markers show the
+selected thresholds, all well below 0.5.}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F08_confusion_matrices.png}
+\caption*{\textit{Figure F8. Confusion matrices on the test set at the validation-selected
+thresholds, with counts and row shares (12.1).}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F09_score_distributions.png}
+\caption*{\textit{Figure F9. Predicted probabilities on the test set for defaulters (red
+outline) and non-defaulters (gray), with each model's threshold (12.1).}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F10_bootstrap_auc_differences.png}
+\caption*{\textit{Figure F10. Bootstrap distributions (1,000 paired draws) of three AUC
+differences, with the 95\% percentile interval (dashed lines) and zero
+(solid line) (12.2).}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F11_cumulative_gains.png}
+\caption*{\textit{Figure F11. Cumulative gains: share of all test defaulters caught when
+clients are reviewed from the riskiest down (12.5).}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F12_costs_and_thresholds.png}
+\caption*{\textit{Figure F12. Illustrative costs (12.6): thresholds chosen on validation
+for cost ratios r from 1 to 6, compared with 1/(1 + r), and each model's
+loss relative to the categorical LR. The cost ratios are assumptions.}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F13_lr_odds_ratios.png}
+\caption*{\textit{Figure F13. Odds ratios of the repayment-status categories in the
+categorical LR, against code 0 (revolving credit) (13.1). The large
+effects sit in September; blank cells are categories that do not exist
+in that month.}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F14_partial_dependence.png}
+\caption*{\textit{Figure F14. Partial dependence of the average predicted default
+probability on the September status (left) and on the credit limit
+(right), test set (13.3).}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F15_shallow_tree.png}
+\caption*{\textit{Figure F15. A two-level decision tree fitted to the training clients,
+for illustration only (13.4). Each node shows its split, Gini impurity,
+share of clients and class shares.}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F16_error_rates_by_gender.png}
+\caption*{\textit{Figure F16. False positive and false negative rates of men and women at
+the common thresholds, with 95\% bootstrap intervals (14.2).}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F17_calibration_by_gender.png}
+\caption*{\textit{Figure F17. Calibration by gender on the test set, five quantile bins
+per group (14.2).}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_F18_repeated_splits.png}
+\caption*{\textit{Figure F18. Ten further 50/20/30 splits (15.6): test AUC of each model
+(bar: mean; star: main split) and the AUC differences on each split.}}
+\end{figure}

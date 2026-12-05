@@ -1,0 +1,32 @@
+variable,month,category,n_train,default_rate_train
+PAY_1,April,-2,2451,0.1938
+PAY_1,April,-1,2857,0.1747
+PAY_1,April,0 (base),8133,0.1881
+PAY_1,April,1-2,1396,0.5064
+PAY_1,April,3+,163,0.6564
+PAY_2,May,-2,2290,0.1895
+PAY_2,May,-1,2772,0.1696
+PAY_2,May,0 (base),8453,0.1869
+PAY_2,May,1-2,1313,0.5583
+PAY_2,May,3+,172,0.5872
+PAY_3,June,-2,2154,0.189
+PAY_3,June,-1,2855,0.1552
+PAY_3,June,0 (base),8256,0.185
+PAY_3,June,1-2,1564,0.5358
+PAY_3,June,3+,171,0.6023
+PAY_4,July,-2,2025,0.1842
+PAY_4,July,-1,2979,0.1574
+PAY_4,July,0 (base),7899,0.1752
+PAY_4,July,1-2,1898,0.5148
+PAY_4,July,3+,199,0.5779
+PAY_5,August,-2,1891,0.1883
+PAY_5,August,-1,3049,0.1597
+PAY_5,August,0 (base),7848,0.1583
+PAY_5,August,1-2,1968,0.5544
+PAY_5,August,3+,244,0.582
+PAY_6,September,-2,1392,0.1365
+PAY_6,September,-1,2827,0.1691
+PAY_6,September,0 (base),7351,0.1265
+PAY_6,September,1,1873,0.3444
+PAY_6,September,2,1337,0.6836
+PAY_6,September,3+,220,0.7318

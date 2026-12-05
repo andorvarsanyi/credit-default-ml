@@ -1,0 +1,32 @@
+% !TEX root = ../main.tex
+\begin{abstract}
+\addchaptertocentry{\abstractname}
+Are there any advantages to using machine-learning algorithms to predict
+credit card defaults, compared with logistic regression when the latter
+model accounts for clients' repayment history? Using data on 30,000
+clients of a Taiwanese bank, I conducted an experiment comparing four
+different models: one logistic regression with an ordinal representation
+of repayment status, another logistic regression with a categorical
+representation of repayment status, a random forest, and a neural
+network. The data were divided into training, validation, and test
+samples consisting of 15,000, 6,000, and 9,000 cases, respectively. The
+results indicate that the logistic regression model performs better
+(test AUC = 0.765) when using a categorical representation of repayment
+status compared with an ordinal representation (0.743). However, the
+random forest performs better than both logistic regression models,
+achieving an AUC of 0.777 and exceeding the categorical logistic
+regression by 0.012 (95\% bootstrap confidence interval: 0.007 to
+0.018). The categorical encoding therefore closes approximately
+two-thirds of the 0.034 AUC gap between the ordinal logistic regression
+and the random forest. The forest also maintains its advantage across
+all ten additional data splits. While the neural network (AUC 0.771)
+also shows a statistically significant improvement (0.007, 95\%
+confidence interval: 0.001 to 0.011) relative to the logistic regression
+using categorical repayment status on the main split, this advantage is
+not consistent across subsequent iterations. In addition,
+precision-recall analysis and the Brier score favor the random forest,
+while the neural network achieves the lowest expected calibration error.
+A gradient-boosting analysis produces a similar AUC to the random
+forest. Overall, although the improvements in predictive performance are
+economically relevant, they remain modest.
+\end{abstract}

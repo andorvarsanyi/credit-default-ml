@@ -1,0 +1,118 @@
+# Does Machine Learning Beat a Well-Specified Scorecard?
+
+**Predicting credit card default for 30,000 clients of a Taiwanese bank: logistic regression with ordinal and categorical repayment status vs. random forest vs. neural network**
+
+Andor Varsanyi · MSc Banking and Finance · ZHAW School of Management and Law
+
+Python · scikit-learn · TensorFlow/Keras · credit risk · model comparison · bootstrap inference · calibration · fairness checks · LaTeX research paper
+
+![Python](https://img.shields.io/badge/Python-3.11%2B-blue) ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-orange) ![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-ff6f00) ![Reproducible](https://img.shields.io/badge/seeds-fixed-brightgreen) ![Paper](https://img.shields.io/badge/paper-PDF-red)
+
+### Quick Access
+
+* 📄 **Research paper:** [**Read the full PDF (`paper/paper.pdf`)**](paper/paper.pdf) *(46 pages, IMRAD structure, appendices with all tables and figures)* · [Markdown version](paper/paper.md) · [LaTeX sources](paper/latex/)
+* 🐍 **Notebook:** [**Executed walk-through (`credit_default_ml.ipynb`)**](credit_default_ml.ipynb) *(every step from the raw Excel file to the last table, commented, with all outputs)*
+* 📊 **Results:** [`results/`](results/) *(every table of the paper as CSV, plus the predictions of all four models)* · [`figures/`](figures/) *(25 charts)*
+* 🗂 **Data:** [`data/`](data/) *(original UCI file, unchanged, and the cleaned CSV)* · [Data source](#data)
+* 🔁 **Reproduce:** [How to run everything](#how-to-reproduce)
+
+---
+
+### The question
+
+Banks usually score credit card clients with a logistic regression because its coefficients can be explained to customers and supervisors. Published comparisons often show that machine learning beats it, but the logistic regression in those comparisons typically receives the repayment history as plain numbers, which forces every extra month of delay to have the same effect on the odds of default. **How much of the machine-learning advantage remains once the logistic regression is allowed to treat repayment status as categories?**
+
+### The answer in five lines
+
+1. **A better-specified logistic regression closes about two-thirds of the gap.** Treating repayment status as categories raises the test AUC from 0.743 to 0.765. The random forest reaches 0.777, so the gap between the ordinal logistic regression and the forest (0.034) shrinks to 0.012.
+2. **The random forest still wins, by a small but reliable margin.** +0.012 AUC over the categorical logistic regression (95% bootstrap interval 0.007 to 0.018), and it stays ahead on all ten additional data splits (+0.002 to +0.013). Gradient boosting reaches the same 0.777.
+3. **The neural network's edge is fragile.** +0.007 on the main split, but only +0.002 on average across ten further splits, and +0.003 (not significant) once the network gets the same categorical inputs.
+4. **The scorecard is not obsolete.** The categorical logistic regression is calibrated about as well as the flexible models and stays fully interpretable. Among the 20% highest-risk clients the forest finds 33 more defaulters than it does (1,019 vs. 986 of 1,991).
+5. **Gains are real but modest.** Under an illustrative cost ratio of 2:1 for a missed default, the loss per 1,000 clients is 317 (categorical LR) vs. 309 (random forest).
+
+![ROC curves on the test set](figures/fig_04_roc_curves.png)
+
+---
+
+## Key results
+
+| Model | Test AUC [95% CI] | Average precision | Brier score | ECE | F1 (validation-tuned threshold) |
+|---|---:|---:|---:|---:|---:|
+| Constant-probability baseline | 0.500 | 0.221 | 0.172 | n/a | 0.000 |
+| Logistic regression (ordinal status) | 0.743 [0.730, 0.755] | 0.494 | 0.146 | 0.033 | 0.518 |
+| Logistic regression (categorical status) | 0.765 [0.753, 0.777] | 0.531 | 0.138 | 0.016 | 0.531 |
+| **Random forest** | **0.777 [0.765, 0.789]** | **0.548** | **0.136** | 0.019 | **0.538** |
+| Neural network | 0.771 [0.759, 0.783] | 0.536 | 0.137 | **0.013** | 0.533 |
+
+<sub>Test set of 9,000 clients (stratified 50/20/30 split: 15,000 train, 6,000 validation, 9,000 test). Hyperparameters and decision thresholds are chosen on the validation set only. Intervals: 1,000-draw paired bootstrap over the test set. ECE: expected calibration error.</sub>
+
+**What drives default.** The most recent repayment status (September) is the most important input in all four models. The odds of default are about 7.2 times higher for clients two months late than for clients paying on revolving credit (95% bootstrap interval 6.2 to 8.4) and about 3.95 times higher for three or more months (3.1 to 5.0). Permutation importance, partial dependence plots and odds ratios are in the notebook and in Appendix F of the paper.
+
+## Methodology
+
+- **Data:** UCI *Default of Credit Card Clients* (Yeh, 2009): 30,000 clients, 23 features, April to September 2005, 22.1% defaults. The monthly columns are renumbered in calendar order (the original file counts backwards from September); the key is Table B1.
+- **Design:** the split is made before any exploratory analysis, so no statistic involving the target uses validation or test data. Heavily skewed monetary variables get a signed-log transformation; features are standardized on the training set only.
+- **Models:** L2-regularized logistic regression (ordinal and categorical repayment status, with rare delay categories pooled so that each has at least 100 training clients), random forest (300 trees), and a feed-forward neural network (25-32-16-1, ReLU, dropout 0.3, early stopping on validation loss). Hyperparameters are tuned on the validation set.
+- **Evaluation:** AUC, average precision, Brier score, accuracy, precision, recall, F1, calibration curves and expected calibration error; thresholds chosen on validation, never on test; paired bootstrap confidence intervals for every model difference.
+- **Robustness:** five random seeds, ten additional stratified splits, removal of duplicate feature rows, additional finance ratios (utilization, payment ratios), a gradient-boosting benchmark, identical categorical inputs for all models, bootstrap intervals for the odds ratios.
+- **Fairness check:** results with and without gender as an input, error rates and calibration by gender, with the base-rate trade-off discussed in the paper.
+
+## Limitations
+
+- One bank, one country and six months of history (2005); no macroeconomic variation.
+- Single stratified split for the main comparison; the ten further splits are descriptive and overlap.
+- The neural network is small and tuned on a limited grid; a larger tuning budget could change its ranking.
+- No weight-of-evidence scorecard with grouped continuous variables; the benchmark is a categorical-status logistic regression, not a full industry scorecard.
+- Cost figures are illustrative, not estimates of real portfolio economics.
+
+## Repository structure
+
+```
+credit-default-ml/
+├── credit_default_ml.ipynb   # the whole project: raw file to final table, commented, executed
+├── data/
+│   ├── default of credit card clients.xls   # original UCI file, unchanged
+│   └── credit_card_clients_cleaned.csv      # renamed columns, written by the notebook
+├── results/    # every paper table as CSV, predictions of all models, key_numbers.json
+├── figures/    # 25 PNG figures (300 dpi)
+├── paper/      # paper.pdf, paper.md and the LaTeX sources
+├── requirements.txt
+└── LICENSE
+```
+
+## How to reproduce
+
+```bash
+git clone https://github.com/<your-username>/credit-default-ml.git
+cd credit-default-ml
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+jupyter notebook credit_default_ml.ipynb               # Kernel > Restart & Run All
+```
+
+A full run takes about 18 minutes on a two-core CPU (the network is trained 25 times across the checks) and rewrites `figures/`, `results/` and the cleaned CSV. All seeds are 42 and TensorFlow runs with deterministic operations, so the numbers match the paper with the pinned package versions. The notebook reads the data by a relative path, so start Jupyter from the repository root.
+
+## Data
+
+Yeh, I.-C. (2009). *Default of credit card clients* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C55S3H. License: CC BY 4.0. The file is included unchanged.
+
+## Skills demonstrated
+
+`Python` · `pandas` · `scikit-learn` · `TensorFlow / Keras` · `credit risk modeling` · `feature engineering` · `model validation` · `calibration` · `bootstrap inference` · `threshold selection` · `fairness analysis` · `data visualization` · `reproducible research` · `LaTeX`
+
+## References
+
+- Butaru, F., Chen, Q., Clark, B., Das, S., Lo, A. W., & Siddique, A. (2016). Risk and risk management in the credit card industry. *Journal of Banking & Finance*, 72, 218–239.
+- Khandani, A. E., Kim, A. J., & Lo, A. W. (2010). Consumer credit-risk models via machine-learning algorithms. *Journal of Banking & Finance*, 34(11), 2767–2787.
+- Lessmann, S., Baesens, B., Seow, H.-V., & Thomas, L. C. (2015). Benchmarking state-of-the-art classification algorithms for credit scoring. *European Journal of Operational Research*, 247(1), 124–136.
+- Yeh, I.-C., & Lien, C.-H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. *Expert Systems with Applications*, 36(2), 2473–2480.
+
+The full reference list is in the [paper](paper/paper.pdf).
+
+## Author
+
+**Andor Varsanyi**, MSc Banking and Finance, ZHAW School of Management and Law
+
+## License
+
+Code: MIT (see `LICENSE`). The paper layout uses the [ZHAW thesis template](https://github.com/matteodelucchi/ZHAW_thesis-template) by Matteo Delucchi and others (CC BY-NC-SA 3.0). The data belong to their original authors (see [Data](#data)).

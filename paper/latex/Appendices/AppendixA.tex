@@ -1,0 +1,7 @@
+% !TEX root = ../main.tex
+\hypertarget{code-data-and-reproducibility}{%
+\chapter{Code, data and reproducibility}\label{AppendixA}\label{code-data-and-reproducibility}}
+
+The complete code is a single Jupyter notebook (\texttt{credit\_default\_ml.ipynb}) that reads the original UCI file and writes every table and figure of this paper to \texttt{results/} and \texttt{figures/}, so that no reported number is typed by hand. The data file is included unchanged
+(\cite{yeh2009data}; CC BY 4.0). All random seeds are 42 and TensorFlow runs with deterministic operations; the package versions are pinned in \texttt{requirements.txt}. A complete run takes about 18 minutes on a two-core CPU. Every table has a CSV counterpart in \texttt{results/} whose file name
+starts with the table number, and the validation and test predictions of all four models are saved there as well. Software versions and the cleaning steps are listed in Appendix B.

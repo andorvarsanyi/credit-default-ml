@@ -1,0 +1,6 @@
+Model,Average precision,Trapezoidal area
+LR (ordinal),0.494095,0.493622
+LR (categorical),0.530796,0.530504
+Random forest,0.547895,0.547701
+Neural network,0.535524,0.535243
+Default rate (no skill),0.221222,

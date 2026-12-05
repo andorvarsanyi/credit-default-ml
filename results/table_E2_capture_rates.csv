@@ -1,0 +1,5 @@
+Model,Top 10%: defaulters caught,Top 10%: share of all defaulters,Top 10%: default rate in group,Top 20%: defaulters caught,Top 20%: share of all defaulters,Top 20%: default rate in group,Top 30%: defaulters caught,Top 30%: share of all defaulters,Top 30%: default rate in group
+LR (ordinal),568,0.285284,0.631111,961,0.482672,0.533889,1188,0.596685,0.44
+LR (categorical),606,0.30437,0.673333,986,0.495229,0.547778,1227,0.616273,0.454444
+Random forest,607,0.304872,0.674444,1019,0.511803,0.566111,1244,0.624812,0.460741
+Neural network,606,0.30437,0.673333,1004,0.504269,0.557778,1241,0.623305,0.45963

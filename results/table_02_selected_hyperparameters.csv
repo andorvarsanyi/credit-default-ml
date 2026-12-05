@@ -1,0 +1,5 @@
+Model,Search space,Selected,Validation AUC,Threshold
+LR (ordinal),C: 9 values from 0.0001 to 100,C = 0.001,0.7539,0.27
+LR (categorical),C: 9 values from 0.0001 to 100,C = 0.1,0.7749,0.25
+Random forest,"depth x leaf size, 16 combinations","depth 14, leaf size 50",0.7822,0.33
+Neural network,"dropout in {0, 0.1, 0.3, 0.5}","dropout 0.3, epoch 66",0.7765,0.33

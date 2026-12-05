@@ -1,0 +1,2 @@
+Model,Validation AUC,Test AUC,AP,Brier,minus LR (categorical),CI 2.5% (vs LR cat.),CI 97.5% (vs LR cat.),minus random forest,CI 2.5% (vs RF),CI 97.5% (vs RF)
+Gradient boosting,0.783261,0.777284,0.552346,0.135554,0.012714,0.007484,0.018079,0.000349,-0.002881,0.003575

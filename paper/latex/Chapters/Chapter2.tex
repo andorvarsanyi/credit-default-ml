@@ -1,0 +1,145 @@
+% !TEX root = ../main.tex
+\hypertarget{data-and-methods}{%
+\chapter{Data and Methods}\label{data-and-methods}}
+
+\hypertarget{data-and-sourcing}{%
+\section{Data and Sourcing}\label{data-and-sourcing}}
+
+The data are from the ``Default of Credit Card Clients'' dataset (\cite{yeh2009data}; UCI Machine Learning Repository, DOI 10.24432/C55S3H), which contains information on 30,000 clients of a Taiwanese bank. The target variable indicates whether a client defaulted on the payment due in October 2005
+(6,636 clients, or 22.1\%). There are 23 features, including credit limit (NT\$), gender, education, marital status, age, and, for April through September 2005, monthly repayment status, bill amounts, and amounts paid. No values are missing. The original file numbers the months backward (PAY\_0 =
+September); therefore, I renumbered them in chronological order, with index 1 representing April and index 6 representing September (Table B1). Undocumented EDUCATION codes (0, 5, and 6) and MARRIAGE code 0 were grouped with the ``Others'' categories. The repayment codes −2 (no card use) and 0
+(revolving credit) were frequent but undocumented; I retained them, along with the 35 repeated rows (Appendices B and E.4).
+
+\hypertarget{exploratory-data-analysis}{%
+\section{Exploratory Data Analysis}\label{exploratory-data-analysis}}
+
+All exploratory analyses involving the target variable used only the 15,000 training clients (Appendix B). Repayment status provided the strongest signal (Figure 1). Clients who did not use their cards, paid on time, or carried revolving balances in September (PAY\_6) had default rates of 13\% to
+17\%, compared with 34\% among those who delayed their payments by one month and 68\% among those who delayed their payments by two months. Thus, the risk associated with these clients increased sharply rather than following a linear pattern. The same relationship was observed across all months and
+was strongest in September (Figure F3). The correlation between repayment status and default increased from 0.19 in April to 0.32 in September (Figure 2). However, since Pearson correlation treats the repayment-status codes as equally spaced, Figure 1 provides stronger evidence of the relationship.
+Lower credit limits were also associated with higher default rates. Specifically, defaults occurred at a rate of 32\% among clients in the lowest credit-limit quintile, compared with 13\% among those in the highest quintile. The monetary variables were heavily right-skewed (skewness of 2.7 to 3.1
+for bills and 10.6 to 30.5 for payments; Figures F1 and F2). The six bill amounts had a mean pairwise correlation of 0.89, while the six repayment-status variables also formed a highly correlated group. These patterns of multicollinearity can make unpenalized logistic regression estimates unstable.
+
+\emph{Table 1. Descriptive statistics of selected features (N = 30,000); all 23 features are in Table D1.}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llllllll@{}}
+\toprule\noalign{}
+Variable & Type & Mean & SD & Min & Median & Max & Skew \\
+\midrule\noalign{}
+LIMIT\_BAL (NT\$) & continuous & 167,484 & 129,748 & 10,000 & 140,000 & 1,000,000 & 0.99 \\
+AGE (years) & discrete & 35.5 & 9.2 & 21 & 34 & 79 & 0.73 \\
+PAY\_6 (September) & ordinal & −0.02 & 1.12 & −2 & 0 & 8 & 0.73 \\
+BILL\_AMT6 (NT\$, September) & continuous & 51,223 & 73,636 & −165,580 & 22,382 & 964,511 & 2.66 \\
+PAY\_AMT6 (NT\$, September) & continuous & 5,664 & 16,563 & 0 & 2,100 & 873,552 & 14.67 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{adjustbox}\end{center}
+
+\endgroup
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_01_default_rates.png}
+\caption*{\textit{Figure 1. Default rate by repayment status in September 2005 (left) and
+by credit-limit quintile (right), training set (n = 15,000); dashed
+line: average default rate of 22\%.}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_02_correlation.png}
+\caption*{\textit{Figure 2. Pearson correlations of the numeric variables and the target,
+training set; monthly variables in calendar order (1 = April, 6 =
+September).}}
+\end{figure}
+
+\hypertarget{preprocessing-and-data-split}{%
+\section{Preprocessing and Data Split}\label{preprocessing-and-data-split}}
+
+Let \(i = 1, \ldots, n\) index the training clients, where \(n = 15{,}000\). Let \(\mathbf{x}_i \in \mathbb{R}^p\) represent the input vector for client \(i\), \(\mathbf{X} \in \mathbb{R}^{n \times p}\) represent the design matrix composed of the row vectors \(\mathbf{x}_i^\top\), and
+\(\mathbf{y} \in \{0,1\}^n\) represent the target vector.
+
+For the ordinal representation, \(p = 25\): LIMIT\_BAL, AGE, PAY\_1 to PAY\_6, BILL\_AMT1 to BILL\_AMT6, PAY\_AMT1 to PAY\_AMT6, and five education and marital-status dummy variables. Gender is excluded because it is a protected characteristic (Section 3.4 examines the implications of this
+exclusion). The 13 monetary variables are transformed using \(\operatorname{sign}(x)\ln(1 + |x|)\), which handles negative bill amounts and removes much of the skewness in the monetary variables (Figure F1).
+
+In the categorical representation (\(p = 44\)), the six repayment-status variables are converted into dummy variables representing −2, −1, and different delay groups, while revolving credit (0) serves as the reference category. Starting from code 1, adjacent delay codes are combined until a group
+contains at least 100 training clients; higher codes that remain below this threshold join the last group, which yields an open-ended 3+ group. This results in separate categories for 1, 2, and 3 or more months of delay in September, but categories for 1-2 and 3 or more months of delay in the
+earlier months, when one-month delays were rarely recorded (Tables D2 and D3). All numeric inputs and the education and marital-status dummy variables (reference categories: graduate school and married) are standardized using means and standard deviations calculated exclusively from the training
+sample. The 25 repayment-status dummy variables, in contrast, are kept as unstandardized 0/1 indicators, so that \(e^{\beta}\) is directly the odds ratio relative to revolving credit. Because the ridge penalty is not scale-invariant, these 0/1 dummies, especially the rare ones, are shrunk somewhat
+more strongly than the standardized inputs. In the main model comparison, the random forest and neural network receive the ordinal inputs. Appendix E.12 also examines these models using the same categorical inputs as the categorical logistic regression.
+
+The data are split into training, validation, and test samples in a 50/20/30 ratio, consisting of 15,000, 6,000, and 9,000 clients, respectively, immediately after data cleaning. The split is stratified by the default indicator. Hyperparameters and stopping epochs are selected using the validation
+sample, while classification thresholds are also determined exclusively through validation-sample comparisons. The test sample is reserved for the final model comparisons and supplementary analyses, and no decisions in the main model comparison are changed after examining the test results. Neither
+resampling techniques nor class weights are used, ensuring that all models are trained on the original observed default rate of approximately 22\%. The calibration of their predicted probabilities is assessed separately using the Brier score and expected calibration error.
+
+\hypertarget{models}{%
+\section{Models}\label{models}}
+
+\textbf{Logistic Regression (LR).} Logistic regression models the probability of default as
+
+\[\hat{p}_i=P(y_i=1\mid\mathbf{x}_i)
+=\sigma(\beta_0+\mathbf{x}_i^\top\boldsymbol{\beta}),
+\qquad
+\sigma(z)=\frac{1}{1+e^{-z}},
+\qquad
+\boldsymbol{\beta}\in\mathbb{R}^p,\]
+
+and minimizes the L2-penalized cross-entropy over the training clients:
+
+\[\min_{\beta_0,\boldsymbol{\beta}}
+-\sum_{i=1}^{n}
+\left[
+y_i\ln\hat{p}_i+(1-y_i)\ln(1-\hat{p}_i)
+\right]
++\frac{1}{2C}\|\boldsymbol{\beta}\|_2^2.\]
+
+The ridge penalty helps counteract multicollinearity, while the regularization parameter \(C\) is tuned separately for each specification (Table 2).
+
+\textbf{Random Forest (RF).} Random forest averages the predictions of \(B=300\) decision trees, each trained on a bootstrap sample of the training observations. At each split, the algorithm randomly selects \(\sqrt{25}=5\) input features from which to choose the best split (\cite{breiman2001}):
+
+\[\hat{p}_i=\frac{1}{B}\sum_{b=1}^{B}T_b(\mathbf{x}_i).\]
+
+Each split maximizes the size-weighted reduction in Gini impurity, defined as \(G=2\pi(1-\pi)\), where \(\pi\) represents the proportion of defaulters in a node. Each terminal leaf predicts the proportion of defaulting clients within that leaf. Maximum tree depth and minimum leaf size are tuned
+using a 4 × 4 grid of parameter combinations.
+
+\textbf{Neural Network (NN).} The neural network consists of two ReLU hidden layers and a sigmoid output layer, which produce the following predictions:
+
+\[\begin{aligned}
+\mathbf{h}_i^{(1)}
+&=\operatorname{ReLU}(\mathbf{W}^{(1)}\mathbf{x}_i+\mathbf{b}^{(1)}),\\
+\mathbf{h}_i^{(2)}
+&=\operatorname{ReLU}(\mathbf{W}^{(2)}\mathbf{h}_i^{(1)}+\mathbf{b}^{(2)}),\\
+\hat{p}_i
+&=\sigma(\mathbf{w}^{(3)\top}\mathbf{h}_i^{(2)}+b^{(3)}).
+\end{aligned}\]
+
+The network has \(\mathbf{W}^{(1)}\in\mathbb{R}^{32\times25}\), \(\mathbf{b}^{(1)}\in\mathbb{R}^{32}\), \(\mathbf{W}^{(2)}\in\mathbb{R}^{16\times32}\), \(\mathbf{b}^{(2)}\in\mathbb{R}^{16}\), \(\mathbf{w}^{(3)}\in\mathbb{R}^{16}\), and \(b^{(3)}\in\mathbb{R}\), resulting in a total of 1,377
+trainable parameters. It minimizes the unpenalized cross-entropy loss using the Adam optimizer (\cite{kingma2015}; learning rate = 0.001, batch size = 128). Dropout is applied after each hidden layer to reduce overfitting (\cite{srivastava2014}), and early stopping is based on the exact validation
+AUC, with a patience of 15 epochs and the weights from the best-performing epoch restored.
+
+Logistic regression and random forest are implemented using scikit-learn version 1.9.1 (\cite{pedregosa2011}), while the neural network is implemented using TensorFlow version 2.21.0 (\cite{abadi2016}). All random seeds are fixed.
+
+\hypertarget{evaluation}{%
+\section{Evaluation}\label{evaluation}}
+
+Although the models are trained using different optimization objectives, they are all selected based on the same evaluation criterion: the validation AUC. The AUC represents the probability that a randomly selected defaulter receives a higher predicted risk score than a randomly selected
+non-defaulter (\cite{fawcett2006}).
+
+Since defaulters represent a minority of the observations, the classification threshold \(\tau\) does not necessarily need to be fixed at 0.5. Instead, it is selected from values between 0.10 and 0.90 to maximize the F1 score on the validation set. To assess the models' final performance, the
+following metrics are calculated on the test set (\(N=9,000\)): AUC, accuracy, precision, recall, and F1 at the selected threshold, as well as the Brier score, Average Precision (AP), and Expected Calibration Error (ECE):
+
+\[\begin{aligned}
+\text{Brier}
+&=\frac{1}{N}\sum_{i=1}^{N}(\hat{p}_i-y_i)^2,\\
+\text{AP}
+&=\sum_k(R_k-R_{k-1})P_k,\\
+\text{ECE}
+&=\sum_{m=1}^{10}\frac{N_m}{N}
+\left|\bar{y}_m-\bar{p}_m\right|.
+\end{aligned}\]
+
+Average Precision weights precision \(P_k\) by the corresponding increase in recall between consecutive thresholds. Its no-skill reference level is the default rate. The Expected Calibration Error (ECE) compares the average predicted probability \(\bar{p}_m\) with the observed default rate
+\(\bar{y}_m\) in each of ten quantile-based bins containing \(N_m\) clients. No model is recalibrated. A constant-probability baseline assigns every client the same default probability as the training sample prevalence (0.221).
+
+To estimate uncertainty in the model comparisons, I use a paired bootstrap of the test observations with 1,000 resampling iterations (\cite{efron1993}). The resulting 95\% percentile confidence intervals are conditional on the fitted models and the original data split. Appendix E further examines
+variation across random seeds, ten additional 50/20/30 data splits, gradient boosting (\cite{friedman2001}), and flexible models using categorical inputs.

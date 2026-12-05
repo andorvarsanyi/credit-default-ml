@@ -1,0 +1,39 @@
+% !TEX root = ../main.tex
+\hypertarget{data-cleaning-and-replication}{%
+\chapter{Data cleaning and replication}\label{AppendixB}\label{data-cleaning-and-replication}}
+
+\textbf{Data.} ``Default of credit card clients'' (\cite{yeh2009data}), UCI Machine Learning Repository, DOI 10.24432/C55S3H, license CC BY 4.0: one Excel file (\texttt{default\ of\ credit\ card\ clients.xls}) with 30,000 rows, an ID column, 23 features and the target. The file has two header rows
+and is read with the second one as column names.
+
+\textbf{Cleaning.} (1) The ID column is dropped. (2) The monthly variables are renamed in calendar order (Table B1). The original file numbers them from September backwards; the bill and payment columns run from 1 to 6, while the repayment status skips PAY\_1 and starts at PAY\_0; the new index is
+\(k = 7 - j\) for the original index \(j\), with PAY\_0 counted as \(j = 1\). The columns are also reordered from April to September; no value changes. The target is renamed DEFAULT. (3) There are no missing values. (4) EDUCATION codes 0, 5 and 6 (345 clients) and MARRIAGE code 0 (54 clients) are
+not documented; as a pragmatic choice they are grouped with the existing ``others'' categories (EDUCATION 4, MARRIAGE 3), although an unknown code need not mean ``other''. (5) The documentation lists −1 (paid duly) and 1 to 9 (months of delay) for the repayment status; the frequent codes −2 and 0
+are not documented. Following the usual reading of the data, −2 is interpreted as no card use and 0 as revolving credit, and both are kept as separate values (ordinal models) or categories (categorical model). Code 9 never occurs, and code 1 occurs almost only in September (Table D3). (6)
+Thirty-five rows repeat another row except for the ID; they are kept and examined in Appendix E.4. (7) The data are split into training, validation and test sets directly after cleaning. The labels are used to stratify the split. Every exploratory analysis involving the target (Figures 1, 2 and F3
+to F5, Table D2) uses the training set only, while Tables 1, D1 and D3 and Figures F1 and F2 describe the features of all 30,000 clients and Section 2.1 reports the overall default rate. Post-hoc diagnostics after model selection describe other subsets, such as the test clients by gender (Table 4)
+and the repeated rows (Appendix E.4). The notebook also writes the cleaned table, with the new names, to \texttt{data/credit\_card\_clients\_cleaned.csv}.
+
+\emph{Table B1. Renaming of the monthly variables: UCI variable code, original name → new name.}
+
+\begingroup\small
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llll@{}}
+\toprule\noalign{}
+Month (2005) & Repayment status & Bill amount & Amount paid \\
+\midrule\noalign{}
+April & X11: PAY\_6 → PAY\_1 & X17: BILL\_AMT6 → BILL\_AMT1 & X23: PAY\_AMT6 → PAY\_AMT1 \\
+May & X10: PAY\_5 → PAY\_2 & X16: BILL\_AMT5 → BILL\_AMT2 & X22: PAY\_AMT5 → PAY\_AMT2 \\
+June & X9: PAY\_4 → PAY\_3 & X15: BILL\_AMT4 → BILL\_AMT3 & X21: PAY\_AMT4 → PAY\_AMT3 \\
+July & X8: PAY\_3 → PAY\_4 & X14: BILL\_AMT3 → BILL\_AMT4 & X20: PAY\_AMT3 → PAY\_AMT4 \\
+August & X7: PAY\_2 → PAY\_5 & X13: BILL\_AMT2 → BILL\_AMT5 & X19: PAY\_AMT2 → PAY\_AMT5 \\
+September & X6: PAY\_0 → PAY\_6 & X12: BILL\_AMT1 → BILL\_AMT6 & X18: PAY\_AMT1 → PAY\_AMT6 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{adjustbox}\end{center}
+
+\endgroup
+
+\textbf{Software and reproducibility.} Python 3.13 with NumPy 2.5.3, pandas 3.0.5, matplotlib 3.11.2, scikit-learn 1.9.1, TensorFlow 2.21.0 and xlrd 2.0.2 (\texttt{requirements.txt}). All random seeds are 42 (\texttt{tf.keras.utils.set\_random\_seed}), and TensorFlow runs with deterministic
+operations; the notebook checks that the seed-42 forest and network are reproduced exactly. The notebook runs from the first to the last cell on a two-core CPU in about 18 minutes. It writes every table of this paper to \texttt{results/} (file names start with the table number, for example
+\texttt{table\_E12\_repeated\_splits.csv}; Table 1 is an excerpt of Table D1), every figure to \texttt{figures/}, and the validation and test predictions of all four models to \texttt{results/}.

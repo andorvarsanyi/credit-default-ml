@@ -1,0 +1,5 @@
+Model,TN,FP,FN,TP
+LR (ordinal),5920,1089,915,1076
+LR (categorical),5893,1116,867,1124
+Random forest,6204,805,963,1028
+Neural network,6162,847,959,1032

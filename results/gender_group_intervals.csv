@@ -1,0 +1,25 @@
+Model,metric,Group,value,CI 2.5%,CI 97.5%
+LR (ordinal),AUC,Men,0.740035,0.718169,0.760042
+LR (ordinal),AUC,Women,0.742481,0.725801,0.759519
+LR (ordinal),FPR,Men,0.17324,0.159166,0.186846
+LR (ordinal),FPR,Women,0.144088,0.132989,0.154472
+LR (ordinal),FNR,Men,0.458824,0.422744,0.493571
+LR (ordinal),FNR,Women,0.460123,0.432756,0.488966
+LR (categorical),AUC,Men,0.760799,0.740028,0.780806
+LR (categorical),AUC,Women,0.766567,0.749722,0.782794
+LR (categorical),FPR,Men,0.170291,0.155848,0.184421
+LR (categorical),FPR,Women,0.152235,0.141646,0.161748
+LR (categorical),FNR,Men,0.438824,0.404426,0.473943
+LR (categorical),FNR,Women,0.432954,0.40452,0.460844
+Random forest,AUC,Men,0.765963,0.746141,0.785478
+Random forest,AUC,Women,0.784246,0.769633,0.79967
+Random forest,FPR,Men,0.12606,0.11448,0.138493
+Random forest,FPR,Women,0.107775,0.098468,0.116987
+Random forest,FNR,Men,0.485882,0.452354,0.519684
+Random forest,FNR,Women,0.482033,0.454213,0.510696
+Neural network,AUC,Men,0.761686,0.740841,0.780596
+Neural network,AUC,Women,0.777449,0.761255,0.794008
+Neural network,FPR,Men,0.135275,0.122836,0.147422
+Neural network,FPR,Women,0.111732,0.102112,0.12057
+Neural network,FNR,Men,0.478824,0.444176,0.510667
+Neural network,FNR,Women,0.483786,0.453979,0.511629

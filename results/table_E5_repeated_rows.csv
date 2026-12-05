@@ -1,0 +1,9 @@
+Quantity,Value
+Extra copies (rows identical to an earlier row),35.0
+Rows belonging to a repeated profile,70.0
+Distinct repeated profiles,35.0
+Share of these rows with zero bills and payments in all months,0.8571428571428571
+"Same share among all 30,000 rows",0.0265
+"Repeated profiles split across training, validation and test",20.0
+Test rows with an identical twin in the training set,9.0
+Feature profiles that occur with both outcomes,21.0

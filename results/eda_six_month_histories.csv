@@ -1,0 +1,13 @@
+group,month,share_late,median_bill,median_paid
+Default,April,0.2453,18028.5,1000.0
+Default,May,0.2514,18412.5,1000.0
+Default,June,0.2836,18840.0,1000.0
+Default,July,0.3291,19698.0,1200.0
+Default,August,0.3716,20059.0,1546.0
+Default,September,0.5184,20195.5,1605.0
+No default,April,0.0638,16642.0,1700.0
+No default,May,0.0557,18052.5,1749.0
+No default,June,0.068,19000.0,1722.0
+No default,July,0.086,20158.5,2000.0
+No default,August,0.0838,21613.0,2235.0
+No default,September,0.1464,23403.5,2500.0

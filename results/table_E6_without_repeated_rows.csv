@@ -1,0 +1,5 @@
+Model,AUC main,AUC without copies,AP main,AP without copies,Brier main,Brier without copies
+LR (ordinal),0.742519,0.742651,0.494095,0.494184,0.145553,0.145546
+LR (categorical),0.76457,0.764663,0.530796,0.530868,0.138235,0.138213
+Random forest,0.776935,0.777356,0.547895,0.549556,0.136277,0.136121
+Neural network,0.771172,0.768492,0.535524,0.536093,0.137304,0.137514

@@ -1,0 +1,5 @@
+Model,Mean predicted,Observed default rate,ECE (10 bins),Brier
+LR (ordinal),0.222005,0.221222,0.033138,0.145553
+LR (categorical),0.220961,0.221222,0.016333,0.138235
+Random forest,0.221118,0.221222,0.019423,0.136277
+Neural network,0.215646,0.221222,0.012963,0.137304

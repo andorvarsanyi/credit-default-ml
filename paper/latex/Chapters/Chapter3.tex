@@ -1,0 +1,136 @@
+% !TEX root = ../main.tex
+\hypertarget{results}{%
+\chapter{Results}\label{results}}
+
+\hypertarget{model-selection-and-test-performance}{%
+\section{Model Selection and Test Performance}\label{model-selection-and-test-performance}}
+
+Fully grown random forest trees achieve a training AUC of 1.00 but only 0.764 on the validation set, indicating substantial overfitting. A minimum leaf size of at least 50 clients produces better validation performance (Table 2 and Figure F6). For the neural network, dropout improves the validation
+AUC from 0.768 without dropout to between 0.776 and 0.777 with dropout. However, the choice of dropout rate among the positive values tested changes the AUC by no more than 0.001. Early stopping selects epoch 66 (Figure 3).
+
+\emph{Table 2. Selected hyperparameters, validation AUC and threshold τ.}
+
+\begingroup\small
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lllll@{}}
+\toprule\noalign{}
+Model & Search space & Selected & Validation AUC & τ \\
+\midrule\noalign{}
+LR (ordinal) & \emph{C}: 9 values, 10⁻⁴ to 10² & \emph{C} = 0.001 & 0.754 & 0.27 \\
+LR (categorical) & \emph{C}: 9 values, 10⁻⁴ to 10² & \emph{C} = 0.1 & 0.775 & 0.25 \\
+Random forest & depth × leaf size, 16 combinations & depth 14, leaf size 50 & 0.782 & 0.33 \\
+Neural network & dropout ∈ \{0, 0.1, 0.3, 0.5\} & dropout 0.3, epoch 66 & 0.777 & 0.33 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{adjustbox}\end{center}
+
+\endgroup
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_03_nn_learning_curves.png}
+\caption*{\textit{Figure 3. Learning curves of the selected network; dotted line: best
+epoch. The training loss is higher for most of the run because dropout
+acts only during training.}}
+\end{figure}
+
+Using a categorical representation of repayment status increases the logistic regression's AUC from 0.743 to 0.765 (difference = 0.022; 95\% confidence interval: 0.016 to 0.029) and its AP from 0.494 to 0.531 (Table 3 and Figure 4). However, the random forest continues to outperform the categorical
+logistic regression, with an AUC advantage of 0.012 (95\% confidence interval: 0.007 to 0.018) and an AP advantage of 0.017 (95\% confidence interval: 0.007 to 0.027). The neural network also achieves a higher AUC than the categorical logistic regression, with an advantage of 0.007 (95\% confidence
+interval: 0.001 to 0.011). However, its AP advantage is smaller and not statistically distinguishable from zero (+0.005; 95\% confidence interval: −0.010 to 0.020). The neural network also trails the random forest in AUC by 0.006 (95\% confidence interval: 0.001 to 0.011). The forest's advantage is
+concentrated mainly at lower recall levels, particularly among the highest-risk clients (Figure 5).
+
+\emph{Table 3. Test results (N = 9,000); threshold-based metrics use τ from Table 2; 95\% bootstrap intervals for the AUC in brackets; best value in bold. Differences in the text are computed from unrounded values.}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llllllll@{}}
+\toprule\noalign{}
+Model & AUC {[}95\% CI{]} & AP & Brier & Accuracy & Precision & Recall & F1 \\
+\midrule\noalign{}
+Constant-probability baseline & 0.500 & 0.221 & 0.172 & 0.779 & n/a & 0.000 & 0.000 \\
+LR (ordinal) & 0.743 {[}0.730, 0.755{]} & 0.494 & 0.146 & 0.777 & 0.497 & 0.540 & 0.518 \\
+LR (categorical) & 0.765 {[}0.753, 0.777{]} & 0.531 & 0.138 & 0.780 & 0.502 & \textbf{0.565} & 0.531 \\
+Random forest & \textbf{0.777} {[}0.765, 0.789{]} & \textbf{0.548} & \textbf{0.136} & \textbf{0.804} & \textbf{0.561} & 0.516 & \textbf{0.538} \\
+Neural network & 0.771 {[}0.759, 0.783{]} & 0.536 & 0.137 & 0.799 & 0.549 & 0.518 & 0.533 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{adjustbox}\end{center}
+
+\endgroup
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_04_roc_curves.png}
+\caption*{\textit{Figure 4. ROC curves on the test set.}}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_05_precision_recall_curves.png}
+\caption*{\textit{Figure 5. Precision-recall curves on the test set; dashed line: default
+rate (0.221), the precision without skill.}}
+\end{figure}
+
+\hypertarget{calibration}{%
+\section{Calibration}\label{calibration}}
+
+The ECE is 0.013 for the neural network, 0.016 for the categorical logistic regression, 0.019 for the random forest, and 0.033 for the ordinal logistic regression (Figure 6). Calibration errors are concentrated in the two highest-risk deciles, where the ordinal logistic regression clearly
+underestimates default risk (0.35 predicted against 0.44 observed in the ninth decile and 0.57 against 0.63 in the tenth). The other models show smaller deviations of no more than about 0.04; in the top decile the forest and the network slightly underestimate the risk, whereas the categorical
+logistic regression slightly overestimates it (0.71 against 0.67).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_06_calibration.png}
+\caption*{\textit{Figure 6. Calibration on the test set, ten quantile bins.}}
+\end{figure}
+
+\hypertarget{drivers-of-default}{%
+\section{Drivers of Default}\label{drivers-of-default}}
+
+In terms of the drivers of default, permutation importance measures the reduction in test AUC following the shuffling of a variable or all its associated dummy variables. This analysis clearly indicates that the most important predictor of default across all models is the latest repayment status
+(Figure 7). Specifically, shuffling PAY\_6 results in the largest reduction in AUC for each model (ordinal LR = 0.044; categorical LR = 0.080; RF = 0.071; NN = 0.104). In contrast, age, education level, and marital status have relatively little impact on model performance.
+
+In the categorical LR model, compared with revolving credit, being one month past due increases the odds of default by approximately 70\%, while being two months past due increases the odds by approximately 620\%. For clients who are three or more months past due, the odds are approximately 295\%
+higher (odds ratio 3.95) than those of clients with revolving credit. However, this last estimate should be interpreted carefully because the group consists of only 220 training clients, all of whom were also at least two months past due in August (95\% bootstrap confidence interval for the odds
+ratio: 3.1 to 5.0; Appendix E.13). This represents a conditional association and does not suggest that longer periods of delinquency indicate lower risk.
+
+The partial dependence plots for the random forest, neural network, and categorical logistic regression show similar ``flat-then-jump'' patterns (Figure F14). In contrast, the ordinal logistic regression is limited to displaying a single smooth relationship due to its numerical representation of
+repayment status. These analyses provide insights into how strongly individual variables contribute to model predictions (predictive reliance), but they do not establish causal relationships. Additionally, since multiple monthly variables are likely to be highly correlated, their predictive
+importance may be shared across variables. Finally, partial dependence plots can generate unrealistic combinations of repayment statuses when examining sequences of events over time. This explains the dip of the categorical logistic regression at three or more months in Figure F14: setting every
+client to the 3+ September category while keeping their observed August status applies the smaller conditional September coefficient without the August delinquency that, in the data, always accompanies it.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{Figures/fig_07_permutation_importance.png}
+\caption*{\textit{Figure 7. Permutation importance on the test set (top 10 variables by
+random-forest importance).}}
+\end{figure}
+
+\hypertarget{gender}{%
+\section{Gender}\label{gender}}
+
+Gender is excluded from the main models. As a robustness check, I added it to each model as a binary dummy variable, which changed the test AUC by no more than 0.002 (Appendix E.3). The models appear to discriminate slightly better between defaulting and non-defaulting clients among women than among
+men (AUC difference = 0.002 to 0.018), although all confidence intervals include zero. At the same time, male clients had higher default rates than female clients (male = 23.9\%; female = 21.0\%; Table 4).
+
+At the common classification thresholds, non-defaulting male clients were flagged more frequently, so men experienced higher false positive rates (FPRs), with differences ranging from 0.018 to 0.029 across all four models (confidence intervals exclude zero; Figure F16). However, false negative rates
+(FNRs) did not differ significantly between male and female clients.
+
+The models are also similarly calibrated for men and women (Figure F17). When a model is calibrated within two groups whose default rates differ, equal error rates across the groups are generally not attainable at a common threshold (\cite{chouldechova2017}; \cite{kleinberg2017}), so the higher
+false positive rate for men is partly a consequence of their higher default rate. Whether these observed differences constitute unfair treatment is a matter of ethical and normative interpretation. Furthermore, since other input variables used in this study may also be correlated with gender,
+excluding gender from the predictive models does not guarantee that the resulting predictions will be gender-neutral.
+
+\emph{Table 4. Test performance for men (n = 3,563, default rate 23.9\%) and women (n = 5,437, default rate 21.0\%) at the common validation-selected thresholds.}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lllllllll@{}}
+\toprule\noalign{}
+Model & AUC men & AUC women & FPR men & FPR women & FNR men & FNR women & Brier men & Brier women \\
+\midrule\noalign{}
+LR (ordinal) & 0.740 & 0.742 & 0.173 & 0.144 & 0.459 & 0.460 & 0.155 & 0.139 \\
+LR (categorical) & 0.761 & 0.767 & 0.170 & 0.152 & 0.439 & 0.433 & 0.149 & 0.131 \\
+Random forest & 0.766 & 0.784 & 0.126 & 0.108 & 0.486 & 0.482 & 0.146 & 0.130 \\
+Neural network & 0.762 & 0.777 & 0.135 & 0.112 & 0.479 & 0.484 & 0.149 & 0.130 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{adjustbox}\end{center}
+
+\endgroup

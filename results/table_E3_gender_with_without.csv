@@ -1,0 +1,5 @@
+Model,AUC without SEX (main),AUC with SEX,Difference
+LR (ordinal),0.742519,0.743314,0.000796
+LR (categorical),0.76457,0.765621,0.00105
+Random forest,0.776935,0.777395,0.00046
+Neural network,0.771172,0.772957,0.001785

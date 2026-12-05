@@ -1,0 +1,8 @@
+,mean,std,min,max,splits above 0
+LR (ordinal),0.746889,0.006049,0.736958,0.756454,
+LR (categorical),0.773444,0.004745,0.766097,0.780052,
+Random forest,0.782633,0.004697,0.776986,0.790263,
+Neural network,0.77511,0.004343,0.766218,0.779566,
+LR (categorical) minus LR (ordinal),0.026555,0.002633,0.021556,0.029139,10.0
+Random forest minus LR (categorical),0.00919,0.00339,0.002357,0.013014,10.0
+Neural network minus LR (categorical),0.001666,0.001812,-0.000485,0.005507,8.0

@@ -1,0 +1,21 @@
+model,setting,val_AUC
+Random forest,"depth 6, leaf 1",0.772936
+Random forest,"depth 6, leaf 10",0.772548
+Random forest,"depth 6, leaf 50",0.772138
+Random forest,"depth 6, leaf 100",0.772525
+Random forest,"depth 10, leaf 1",0.77821
+Random forest,"depth 10, leaf 10",0.778746
+Random forest,"depth 10, leaf 50",0.779411
+Random forest,"depth 10, leaf 100",0.777305
+Random forest,"depth 14, leaf 1",0.778232
+Random forest,"depth 14, leaf 10",0.781037
+Random forest,"depth 14, leaf 50",0.781107
+Random forest,"depth 14, leaf 100",0.778651
+Random forest,"depth unlimited, leaf 1",0.763902
+Random forest,"depth unlimited, leaf 10",0.781344
+Random forest,"depth unlimited, leaf 50",0.781686
+Random forest,"depth unlimited, leaf 100",0.778847
+Neural network,"dropout 0.0, best epoch 15",0.7761
+Neural network,"dropout 0.1, best epoch 18",0.778346
+Neural network,"dropout 0.3, best epoch 23",0.779765
+Neural network,"dropout 0.5, best epoch 30",0.779453

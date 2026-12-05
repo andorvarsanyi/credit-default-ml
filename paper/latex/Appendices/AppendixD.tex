@@ -1,0 +1,88 @@
+% !TEX root = ../main.tex
+\hypertarget{descriptive-statistics}{%
+\chapter{Descriptive statistics}\label{AppendixD}\label{descriptive-statistics}}
+
+\emph{Table D1. Descriptive statistics of all 23 features after cleaning and before transformation (N = 30,000; the target DEFAULT has mean 0.221). Q1 and Q3 are the quartiles; ``Skew after log'' is the skewness after sign(x) ln(1 + \textbar x\textbar), applied only to the 13 monetary variables.}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lllllllllll@{}}
+\toprule\noalign{}
+Variable & Type & Mean & SD & Min & Q1 & Median & Q3 & Max & Skew & Skew after log \\
+\midrule\noalign{}
+LIMIT\_BAL & continuous & 167,484 & 129,748 & 10,000 & 50,000 & 140,000 & 240,000 & 1,000,000 & 0.99 & −0.51 \\
+SEX & binary & 1.60 & 0.49 & 1.00 & 1.00 & 2.00 & 2.00 & 2.00 & −0.42 & n/a \\
+EDUCATION & nominal & n/a & n/a & 1.00 & 1.00 & 2.00 & 2.00 & 4.00 & n/a & n/a \\
+MARRIAGE & nominal & n/a & n/a & 1.00 & 1.00 & 2.00 & 2.00 & 3.00 & n/a & n/a \\
+AGE & discrete & 35.49 & 9.22 & 21.00 & 28.00 & 34.00 & 41.00 & 79.00 & 0.73 & n/a \\
+PAY\_1 & ordinal & −0.29 & 1.15 & −2.00 & −1.00 & 0.00 & 0.00 & 8.00 & 0.95 & n/a \\
+PAY\_2 & ordinal & −0.27 & 1.13 & −2.00 & −1.00 & 0.00 & 0.00 & 8.00 & 1.01 & n/a \\
+PAY\_3 & ordinal & −0.22 & 1.17 & −2.00 & −1.00 & 0.00 & 0.00 & 8.00 & 1.00 & n/a \\
+PAY\_4 & ordinal & −0.17 & 1.20 & −2.00 & −1.00 & 0.00 & 0.00 & 8.00 & 0.84 & n/a \\
+PAY\_5 & ordinal & −0.13 & 1.20 & −2.00 & −1.00 & 0.00 & 0.00 & 8.00 & 0.79 & n/a \\
+PAY\_6 & ordinal & −0.02 & 1.12 & −2.00 & −1.00 & 0.00 & 0.00 & 8.00 & 0.73 & n/a \\
+BILL\_AMT1 & continuous & 38,872 & 59,554 & −339,603 & 1,256 & 17,071 & 49,198 & 961,664 & 2.85 & −1.56 \\
+BILL\_AMT2 & continuous & 40,311 & 60,797 & −81,334 & 1,763 & 18,104 & 50,190 & 927,171 & 2.88 & −1.68 \\
+BILL\_AMT3 & continuous & 43,263 & 64,333 & −170,000 & 2,327 & 19,052 & 54,506 & 891,586 & 2.82 & −1.78 \\
+BILL\_AMT4 & continuous & 47,013 & 69,349 & −157,264 & 2,666 & 20,088 & 60,165 & 1,664,089 & 3.09 & −1.85 \\
+BILL\_AMT5 & continuous & 49,179 & 71,174 & −69,777 & 2,985 & 21,200 & 64,006 & 983,931 & 2.71 & −1.94 \\
+BILL\_AMT6 & continuous & 51,223 & 73,636 & −165,580 & 3,559 & 22,382 & 67,091 & 964,511 & 2.66 & −2.08 \\
+PAY\_AMT1 & continuous & 5,216 & 17,777 & 0 & 118 & 1,500 & 4,000 & 528,666 & 10.64 & −0.85 \\
+PAY\_AMT2 & continuous & 4,799 & 15,278 & 0 & 252 & 1,500 & 4,032 & 426,529 & 11.13 & −0.94 \\
+PAY\_AMT3 & continuous & 4,826 & 15,666 & 0 & 296 & 1,500 & 4,013 & 621,000 & 12.90 & −0.97 \\
+PAY\_AMT4 & continuous & 5,226 & 17,607 & 0 & 390 & 1,800 & 4,505 & 896,040 & 17.22 & −1.08 \\
+PAY\_AMT5 & continuous & 5,921 & 23,041 & 0 & 833 & 2,009 & 5,000 & 1,684,259 & 30.45 & −1.24 \\
+PAY\_AMT6 & continuous & 5,664 & 16,563 & 0 & 1,000 & 2,100 & 5,006 & 873,552 & 14.67 & −1.29 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{adjustbox}\end{center}
+
+\endgroup
+
+\emph{Table D2. Categories of the repayment status in the categorical logistic regression: number of training clients and their default rate. Delay codes are pooled upwards from 1 until each group holds at least 100 training clients; 0 (revolving credit) is the base category.}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llllllll@{}}
+\toprule\noalign{}
+Variable & −2 & −1 & 0 (base) & 1 & 2 & 1-2 & 3+ \\
+\midrule\noalign{}
+PAY\_1 (April) & 2,451 (19\%) & 2,857 (17\%) & 8,133 (19\%) & n/a & n/a & 1,396 (51\%) & 163 (66\%) \\
+PAY\_2 (May) & 2,290 (19\%) & 2,772 (17\%) & 8,453 (19\%) & n/a & n/a & 1,313 (56\%) & 172 (59\%) \\
+PAY\_3 (June) & 2,154 (19\%) & 2,855 (16\%) & 8,256 (18\%) & n/a & n/a & 1,564 (54\%) & 171 (60\%) \\
+PAY\_4 (July) & 2,025 (18\%) & 2,979 (16\%) & 7,899 (18\%) & n/a & n/a & 1,898 (51\%) & 199 (58\%) \\
+PAY\_5 (August) & 1,891 (19\%) & 3,049 (16\%) & 7,848 (16\%) & n/a & n/a & 1,968 (55\%) & 244 (58\%) \\
+PAY\_6 (September) & 1,392 (14\%) & 2,827 (17\%) & 7,351 (13\%) & 1,873 (34\%) & 1,337 (68\%) & n/a & 220 (73\%) \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{adjustbox}\end{center}
+
+\endgroup
+
+\emph{Table D3. Frequency of each repayment-status code by month (all 30,000 clients).}
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lllllll@{}}
+\toprule\noalign{}
+Code & April (PAY\_1) & May (PAY\_2) & June (PAY\_3) & July (PAY\_4) & August (PAY\_5) & September (PAY\_6) \\
+\midrule\noalign{}
+−2 & 4,895 & 4,546 & 4,348 & 4,085 & 3,782 & 2,759 \\
+−1 & 5,740 & 5,539 & 5,687 & 5,938 & 6,050 & 5,686 \\
+0 & 16,286 & 16,947 & 16,455 & 15,764 & 15,730 & 14,737 \\
+1 & 0 & 0 & 2 & 4 & 28 & 3,688 \\
+2 & 2,766 & 2,626 & 3,159 & 3,819 & 3,927 & 2,667 \\
+3 & 184 & 178 & 180 & 240 & 326 & 322 \\
+4 & 49 & 84 & 69 & 76 & 99 & 76 \\
+5 & 13 & 17 & 35 & 21 & 25 & 26 \\
+6 & 19 & 4 & 5 & 23 & 12 & 11 \\
+7 & 46 & 58 & 58 & 27 & 20 & 9 \\
+8 & 2 & 1 & 2 & 3 & 1 & 19 \\
+\bottomrule\noalign{}
+\end{tabular}
+\end{adjustbox}\end{center}
+
+\endgroup

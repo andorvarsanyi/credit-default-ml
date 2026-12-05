@@ -1,0 +1,19 @@
+r,Policy,Threshold,Flagged share,"Loss per 1,000 clients"
+1.0,Flag nobody,,0.0,221.222
+1.0,Flag everybody,,1.0,778.778
+1.0,LR (ordinal),0.37,0.13,196.333
+1.0,LR (categorical),0.41,0.138,183.889
+1.0,Random forest,0.46,0.126,182.444
+1.0,Neural network,0.45,0.131,185.444
+2.0,Flag nobody,,0.0,442.444
+2.0,Flag everybody,,1.0,778.778
+2.0,LR (ordinal),0.31,0.194,324.778
+2.0,LR (categorical),0.4,0.142,316.778
+2.0,Random forest,0.36,0.179,308.778
+2.0,Neural network,0.34,0.198,309.222
+4.0,Flag nobody,,0.0,884.889
+4.0,Flag everybody,,1.0,778.778
+4.0,LR (ordinal),0.24,0.29,524.0
+4.0,LR (categorical),0.18,0.371,495.111
+4.0,Random forest,0.25,0.287,496.111
+4.0,Neural network,0.28,0.257,502.111

@@ -1,0 +1,33 @@
+% !TEX root = ../main.tex
+
+%----------------------------------------------------------------------------------------
+% ABBREVIATIONS
+%----------------------------------------------------------------------------------------
+\begin{abbreviations}{ll}
+\textbf{AP}  & Average Precision\\
+\textbf{AUC} & Area Under the (ROC) Curve\\
+\textbf{ECE} & Expected Calibration Error\\
+\textbf{FNR} & False Negative Rate\\
+\textbf{FPR} & False Positive Rate\\
+\textbf{LR}  & Logistic Regression\\
+\textbf{ML}  & Machine Learning\\
+\textbf{NN}  & Neural Network\\
+\textbf{NT\$} & New Taiwan dollar\\
+\textbf{RF}  & Random Forest\\
+\textbf{ROC} & Receiver Operating Characteristic\\
+\end{abbreviations}
+
+%----------------------------------------------------------------------------------------
+% SYMBOLS
+%----------------------------------------------------------------------------------------
+\begin{symbols}{lll}
+$n$ & number of training clients & 15{,}000\\
+$N$ & number of test clients (of 30{,}000) & 9{,}000\\
+$p$ & number of inputs & 25 or 44\\
+$\mathbf{x}_i$ & input vector of client $i$ & $\mathbb{R}^p$\\
+$y_i$ & default indicator of client $i$ & $\{0,1\}$\\
+$\hat p_i$ & predicted probability of default & $[0,1]$\\
+$C$ & inverse ridge-penalty strength & \\
+$B$ & number of trees in the random forest & 300\\
+$\tau$ & classification threshold & \\
+\end{symbols}

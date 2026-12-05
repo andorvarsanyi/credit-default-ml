@@ -1,0 +1,42 @@
+% !TEX root = ../main.tex
+\hypertarget{discussion}{%
+\chapter{Discussion}\label{discussion}}
+
+\textbf{Interpretation}
+
+As previously indicated, the advantages of using machine-learning models diminish once the benchmark model is specified more flexibly. The categorical encoding approach reduces the AUC gap between the ordinal LR model and the random forest by approximately 65\% (0.022 out of a total gap of 0.034).
+The forest's relatively small advantage remains consistent across five different random seeds (+0.012 to +0.013), after the inclusion of additional financial ratios (+0.011), and across ten additional data splits (+0.002 to +0.013, average = 0.009; Figure F18).
+
+Even gradient boosting achieves the same test AUC (0.777), suggesting that this predictive advantage may be associated with tree-based ensemble methods more generally. The neural network's 0.007 advantage on the main split, by contrast, is larger than its advantage on any of the ten additional
+splits (average = 0.002) and varies depending on the specific random seed selected (range = 0.003 to 0.007). One possible explanation for this difference is that decision trees can identify sharp cutoff points directly, whereas a relatively small neural network must approximate these patterns
+through ReLU activation functions.
+
+When provided with identical categorical input features, the forest maintains its advantage over the categorical LR (+0.011), while the neural network achieves a much smaller advantage (+0.003), which is not statistically distinguishable from zero (Appendix E.12). This ordering is consistent with
+the findings reported by \textcite{butaru2016} and \textcite{lessmann2015}. \textcite{yeh2009comparisons} favored a neural network but did not consider ensemble approaches; in this study, the random forest performs better than the neural network. The categorical LR is calibrated about as well as the
+more flexible models while maintaining its interpretability.
+
+\textbf{Economic Relevance}
+
+Among the 20\% highest-risk clients in the test sample, the random forest identifies 33 additional defaulters compared with the categorical LR model (Appendix E.2). However, identifying more defaulters does not necessarily translate into higher profits or lower actual losses. Assuming that a missed
+default incurs twice the cost of a false positive (a purely illustrative assumption), the resulting loss per 1,000 clients would be 325, 317, 309, and 309 units for the ordinal LR, categorical LR, random forest, and neural network, respectively.
+
+For example, when the assumed cost of a missed default is four times the cost of a false positive, the categorical LR produces the lowest estimated loss (Appendix E.9). Since the dataset does not contain information on account balances or profit margins, actual profits or financial savings cannot be
+calculated. Nevertheless, relatively small improvements in predictive performance can accumulate across large credit portfolios (\cite{khandani2010}).
+
+\textbf{Fairness}
+
+Similar group disparities were documented by \textcite{fuster2022} in the context of U.S. mortgage lending. However, the data used in this study cover a single bank and six months of observations from 2005, providing no basis for broader legal or social conclusions about fairness.
+
+\textbf{Limitations}
+
+This study covers only one bank and six months of activity during 2005, with no out-of-time test to assess how well the models generalize to a later period. The additional data splits overlap and retain the selected hyperparameters for the random forest and neural network. The pooling rule used for
+repayment-status categories was a design choice, classification thresholds were optimized for F1 rather than a bank's actual decision costs, and relatively small hyperparameter search grids were used. Moreover, only repayment status is binned, while the monetary variables and age enter log-linearly
+or linearly; part of the remaining gap to the tree ensembles may therefore stem from non-linearities in these variables (for example, the spike of zero payments) rather than from interactions, which a fully binned weight-of-evidence scorecard could test.
+
+\textbf{Conclusion}
+
+A categorical LR model closes most of the gap between the ordinal logistic regression and the machine-learning models. While tree ensembles remain ahead of the categorical logistic regression across the additional comparisons, with the random forest maintaining an AUC advantage of 0.002 to 0.013
+across the ten additional splits, the advantage offered by neural networks depends on both the random seed and the data split.
+
+Therefore, I conclude that a well-specified logistic-regression scorecard represents an appropriate benchmark model, while a random forest serves as a competitive challenger to that benchmark. Future research could extend the analysis by incorporating out-of-time testing, actual credit-risk cost
+data, and a more comprehensive assessment of fairness.

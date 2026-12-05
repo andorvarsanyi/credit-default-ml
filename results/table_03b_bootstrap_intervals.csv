@@ -1,0 +1,21 @@
+Comparison,Estimate,CI 2.5%,CI 97.5%,Share of draws above 0
+AUC LR (ordinal),0.742519,0.730027,0.755174,
+AUC LR (categorical),0.76457,0.752723,0.776987,
+AUC Random forest,0.776935,0.76467,0.788563,
+AUC Neural network,0.771172,0.759092,0.783127,
+AUC difference: LR (categorical) minus LR (ordinal),0.022052,0.016007,0.029174,1.0
+AUC difference: Random forest minus LR (categorical),0.012365,0.00687,0.018062,1.0
+AUC difference: Neural network minus LR (categorical),0.006602,0.001447,0.011448,0.998
+AUC difference: Random forest minus LR (ordinal),0.034416,0.027046,0.042393,1.0
+AUC difference: Neural network minus LR (ordinal),0.028653,0.021269,0.036187,1.0
+AUC difference: Random forest minus Neural network,0.005763,0.001433,0.010645,0.993
+AP LR (ordinal),0.494095,0.470685,0.51747,
+AP LR (categorical),0.530796,0.507588,0.555714,
+AP Random forest,0.547895,0.525586,0.572372,
+AP Neural network,0.535524,0.512741,0.560392,
+AP difference: LR (categorical) minus LR (ordinal),0.036701,0.023596,0.048835,1.0
+AP difference: Random forest minus LR (categorical),0.017099,0.007055,0.026626,1.0
+AP difference: Neural network minus LR (categorical),0.004728,-0.009726,0.019555,0.744
+AP difference: Random forest minus LR (ordinal),0.0538,0.042112,0.066053,1.0
+AP difference: Neural network minus LR (ordinal),0.041429,0.027723,0.054398,1.0
+AP difference: Random forest minus Neural network,0.012371,0.001166,0.023244,0.986

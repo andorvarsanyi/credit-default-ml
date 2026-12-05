@@ -1,0 +1,3 @@
+Model,AUC,AUC CI 2.5%,AUC CI 97.5%,AP,Brier,Gain of all inputs,Gain CI 2.5%,Gain CI 97.5%
+"LR, September categories only",0.703866,0.689761,0.718586,0.443777,0.14309,,,
+"LR (categorical), all inputs",0.76457,0.752723,0.776987,0.530796,0.138235,0.060704,0.050572,0.071261

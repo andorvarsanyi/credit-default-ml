@@ -1,0 +1,15 @@
+variable,group,default_rate,n_train
+SEX,men,0.2459,5977
+SEX,women,0.2048,9023
+EDUCATION,graduate school,0.1972,5279
+EDUCATION,university,0.2346,7059
+EDUCATION,high school,0.2509,2415
+EDUCATION,others,0.0607,247
+MARRIAGE,married,0.2319,6779
+MARRIAGE,single,0.2115,8032
+MARRIAGE,others,0.2487,189
+AGE group,21-29,0.2301,4841
+AGE group,30-39,0.2048,5624
+AGE group,40-49,0.2242,3193
+AGE group,50-59,0.2474,1168
+AGE group,60+,0.2701,174

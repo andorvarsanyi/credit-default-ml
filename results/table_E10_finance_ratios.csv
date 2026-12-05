@@ -1,0 +1,3 @@
+Model,Validation AUC,Test AUC,AP,Brier,AUC change vs main,change CI 2.5%,change CI 97.5%,"Forest minus LR, both with ratios",gap CI 2.5%,gap CI 97.5%
+LR (categorical) + ratios,0.777763,0.768058,0.529691,0.138188,0.003488,0.001932,0.005062,0.011258,0.005849,0.016674
+Random forest + ratios,0.783829,0.779316,0.552611,0.135837,0.002381,0.000712,0.004172,,,

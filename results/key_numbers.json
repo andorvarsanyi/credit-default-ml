@@ -1,0 +1,88 @@
+{
+  "test_AUC": {
+    "LR (ordinal)": 0.7425,
+    "LR (categorical)": 0.7646,
+    "Random forest": 0.7769,
+    "Neural network": 0.7712
+  },
+  "test_AP": {
+    "LR (ordinal)": 0.4941,
+    "LR (categorical)": 0.5308,
+    "Random forest": 0.5479,
+    "Neural network": 0.5355
+  },
+  "test_Brier": {
+    "LR (ordinal)": 0.1456,
+    "LR (categorical)": 0.1382,
+    "Random forest": 0.1363,
+    "Neural network": 0.1373
+  },
+  "ECE": {
+    "LR (ordinal)": 0.0331,
+    "LR (categorical)": 0.0163,
+    "Random forest": 0.0194,
+    "Neural network": 0.013
+  },
+  "thresholds": {
+    "LR (ordinal)": 0.27,
+    "LR (categorical)": 0.25,
+    "Random forest": 0.33,
+    "Neural network": 0.33
+  },
+  "hyperparameters": {
+    "C_ordinal": 0.001,
+    "C_categorical": 0.1,
+    "rf_max_depth": 14,
+    "rf_min_samples_leaf": 50,
+    "nn_dropout": 0.3,
+    "nn_best_epoch": 66
+  },
+  "AUC_differences": {
+    "AUC difference: LR (categorical) minus LR (ordinal)": [
+      0.0221,
+      0.016,
+      0.0292
+    ],
+    "AUC difference: Random forest minus LR (categorical)": [
+      0.0124,
+      0.0069,
+      0.0181
+    ],
+    "AUC difference: Neural network minus LR (categorical)": [
+      0.0066,
+      0.0014,
+      0.0114
+    ],
+    "AUC difference: Random forest minus LR (ordinal)": [
+      0.0344,
+      0.027,
+      0.0424
+    ],
+    "AUC difference: Neural network minus LR (ordinal)": [
+      0.0287,
+      0.0213,
+      0.0362
+    ],
+    "AUC difference: Random forest minus Neural network": [
+      0.0058,
+      0.0014,
+      0.0106
+    ]
+  },
+  "most_important_variable": {
+    "LR (ordinal)": "PAY_6",
+    "LR (categorical)": "PAY_6",
+    "Random forest": "PAY_6",
+    "Neural network": "PAY_6"
+  },
+  "repeated_splits_mean_differences": {
+    "LR (categorical) minus LR (ordinal)": 0.0266,
+    "Random forest minus LR (categorical)": 0.0092,
+    "Neural network minus LR (categorical)": 0.0017
+  },
+  "gradient_boosting_test_AUC": 0.7773,
+  "categorical_inputs_test_AUC": {
+    "Random forest": 0.7758,
+    "Neural network": 0.7671
+  }
+}
