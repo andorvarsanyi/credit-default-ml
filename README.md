@@ -11,7 +11,7 @@ Python · scikit-learn · TensorFlow/Keras · credit risk · model comparison ·
 ### Quick Access
 
 * 📄 **Research paper:** [**Read the full PDF (`paper/paper.pdf`)**](paper/paper.pdf) *(46 pages, IMRAD structure, appendices with all tables and figures)* · [Markdown version](paper/paper.md) · [LaTeX sources](paper/latex/)
-* 🐍 **Notebook:** [**Executed walk-through (`credit_default_ml.ipynb`)**](credit_default_ml.ipynb) *(every step from the raw Excel file to the last table, commented, with all outputs)*
+* 🐍 **Python Notebook:** [**Executed walk-through (`credit_default_ml.ipynb`)**](credit_default_ml.ipynb) *(every step from the raw Excel file to the last table, commented, with all outputs)*
 * 📊 **Results:** [`results/`](results/) *(every table of the paper as CSV, plus the predictions of all four models)* · [`figures/`](figures/) *(25 charts)*
 * 🗂 **Data:** [`data/`](data/) *(original UCI file, unchanged, and the cleaned CSV)* · [Data source](#data)
 * 🔁 **Reproduce:** [How to run everything](#how-to-reproduce)
