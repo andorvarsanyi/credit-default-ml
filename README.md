@@ -4,6 +4,8 @@
 
 Andor Varsanyi · MSc Banking and Finance · ZHAW School of Management and Law
 
+🌐 [See all my projects on my portfolio website](https://andorvarsanyi.github.io)
+
 Python · scikit-learn · TensorFlow/Keras · credit risk · model comparison · bootstrap inference · calibration · fairness checks · LaTeX research paper
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue) ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-orange) ![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-ff6f00) ![Reproducible](https://img.shields.io/badge/seeds-fixed-brightgreen) ![Paper](https://img.shields.io/badge/paper-PDF-red)
@@ -180,7 +182,7 @@ credit-default-ml/
 ## How to reproduce
 
 ```bash
-git clone https://github.com/<your-username>/credit-default-ml.git
+git clone https://github.com/andorvarsanyi/credit-default-ml.git
 cd credit-default-ml
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
